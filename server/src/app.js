@@ -8,6 +8,8 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+app.use("/health",  (req,res)=> res.status(200).json({ message: "OK" }));
+
 app.use("/api/leaderboard", leaderboardRoutes);
 app.use("/api/press", pressRoutes);
 
